@@ -1,0 +1,408 @@
+/* Fonts, served from this site (SIL Open Font License, see /fonts). Each file covers only its unicode-range,
+   so a browser downloads Gandom only for Persian text. */
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("../fonts/eb-garamond-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("../fonts/eb-garamond-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/eb-garamond-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/eb-garamond-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IM Fell English";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/im-fell-english-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IM Fell English";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/im-fell-english-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Gandom by Saber Rastikerdar, the version without Latin letters; it has one weight. */
+@font-face {
+  font-family: "Gandom";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/gandom.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+:root {
+  --paper: #f3ecdf;
+  --ink: #2b241d;
+  --faded: #786a59;
+  --rule: #cdbfa6;
+  --rubric: #3a3f6e;
+  /* Gandom has no say over Latin text; it only supplies the Persian letters. */
+  --serif: "EB Garamond", Gandom, Garamond, Georgia, serif;
+  --fell: "IM Fell English", Gandom, "EB Garamond", Georgia, serif;
+  --measure: 33rem;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  font-size: clamp(18px, 0.6vw + 15px, 21px);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Paper: warm stock with a fine fibre grain. */
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .29 0 0 0 0 .18 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  font: 1rem/1.6 var(--serif);
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  /* Footer sits at the bottom even when the page is short. */
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100svh;
+}
+
+/* Aged edges. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  box-shadow: inset 0 0 9rem rgba(120, 88, 48, .13);
+}
+
+.masthead, main, footer {
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+::selection { background: color-mix(in srgb, var(--rubric) 16%, transparent); }
+
+a {
+  color: inherit;
+  text-decoration: underline 1px var(--rule);
+  text-underline-offset: .18em;
+}
+a:hover { color: var(--rubric); text-decoration-color: currentColor; }
+:focus-visible { outline: 1px dotted var(--rubric); outline-offset: 3px; }
+
+/* Masthead */
+.masthead { text-align: center; padding-block: 2.75rem 0; }
+.masthead::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  margin: 1.5rem auto 0;
+  border-top: 1px solid var(--rule);
+}
+/* On the home page the name is the page's heading; it keeps the same look. */
+.masthead h1 { margin: 0; font: inherit; }
+.site-title {
+  font: clamp(1.6rem, 7vw, 2.4rem)/1.15 var(--fell);
+  text-decoration: none;
+}
+.masthead nav { margin-top: .7rem; font-style: italic; font-size: 1.05rem; }
+.masthead nav a { margin: 0 .45em; color: var(--faded); text-decoration: none; }
+.masthead nav a:hover, .masthead nav a[aria-current] { color: var(--ink); }
+/* The current section gets a pen stroke: thin at the ends, full in the middle. */
+.masthead nav a[aria-current] { position: relative; padding-bottom: .4em; }
+/* The SVG is only a mask, so the stroke takes its colour from --rubric. */
+.masthead nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: .5em;
+  background: var(--rubric);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 7.5C28 4 62 2.6 100 3.8C64 4.9 30 6.6 0 7.5Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+
+/* Contents */
+/* For screen readers only; the underlined menu item shows the section. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Centred entries read the same for left-to-right and right-to-left titles. */
+.contents { list-style: none; margin: 2rem 0 0; padding: 0; text-align: center; }
+.contents li + li { margin-top: .4em; }
+.contents a { display: block; text-decoration: none; }
+.contents .title { font-size: 1.1rem; }
+.contents .meta {
+  margin-inline-start: .7em;
+  white-space: nowrap;
+  font-size: .8rem;
+  text-transform: lowercase;
+  font-variant: small-caps;
+  letter-spacing: .12em;
+  color: var(--faded);
+}
+.contents a:hover .title { color: var(--rubric); }
+
+/* A piece */
+.piece > header { margin: 2.5rem 0 2.75rem; text-align: center; }
+.form {
+  margin: 0 0 .7rem;
+  text-transform: lowercase;
+  font-variant: small-caps;
+  letter-spacing: .14em;
+  color: var(--rubric);
+}
+/* The form is also the way back to its section; it only shows a line on hover. */
+.form a { text-decoration: none; }
+.form a:hover { text-decoration: underline 1px currentColor; }
+.piece h1 {
+  margin: 0;
+  font: 400 2.15rem/1.15 var(--fell);
+  text-wrap: balance;
+}
+.piece header time { display: block; margin-top: .8rem; font-style: italic; color: var(--faded); }
+
+/* An epigraph: narrow and italic, set towards the far edge. */
+.epigraph { width: fit-content; max-width: min(20rem, 80%); margin: -1rem 0 2.75rem auto; font-style: italic; }
+.epigraph p { margin: 0; }
+.epigraph em { font-style: normal; }
+.epigraph .by {
+  margin-top: .4em;
+  text-align: end;
+  font-style: normal;
+  font-variant: small-caps;
+  letter-spacing: .06em;
+  color: var(--faded);
+}
+.epigraph .by::before { content: "— "; }
+
+/* The photograph steps back: a faint backdrop that fades to nothing towards the text.
+   Narrow screens get a band behind the top of the page, which scrolls away;
+   wide screens keep it on the right. The list shows each one on hover. */
+.plate {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 24rem;
+  margin: 0;
+  z-index: -1;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .4;
+  mask-image: linear-gradient(#000 40%, transparent);
+}
+.plate figcaption {
+  position: absolute;
+  top: 2rem;
+  right: .25rem;
+  max-height: 20rem;
+  margin: 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: .75rem;
+  font-style: italic;
+  color: var(--faded);
+}
+
+/* Narrow screens: the photo thins out behind the centred titles, the titles get a paper halo,
+   and the credit sits under the header instead of running up the side into the text. */
+@media (max-width: 63.999em) {
+  .masthead, .piece > header {
+    text-shadow: 0 0 .35em var(--paper);
+  }
+  /* The figure steps aside, so the photo stays a band at the top and the credit joins the flow. */
+  .plate { display: contents; }
+  .plate img {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 24rem;
+    z-index: -1;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    mask-image:
+      radial-gradient(ellipse 70% 60% at 50% 45%, rgb(0 0 0 / .7), #000),
+      linear-gradient(#000 40%, transparent);
+    mask-composite: intersect;
+  }
+  .plate figcaption {
+    position: static;
+    max-width: var(--measure);
+    max-height: none;
+    margin: -1.75rem auto 2.5rem;
+    writing-mode: horizontal-tb;
+    transform: none;
+    text-align: center;
+  }
+}
+
+.backdrop { display: none; }
+@media (min-width: 64em) {
+  .plate, .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: 55vw;
+    height: auto;
+    margin: 0;
+    z-index: -1;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+  .plate img, .backdrop {
+    mask-image: linear-gradient(to left, #000 5%, rgb(0 0 0 / .35) 45%, transparent 85%);
+  }
+  .plate figcaption { inset: auto 1rem 2rem auto; max-height: 60vh; }
+  /* The image loads on first hover, and stays until the fade-out ends. */
+  .backdrop {
+    background: center / cover no-repeat;
+    opacity: 0;
+    transition: opacity .8s, background-image 0s .8s;
+    transition-behavior: allow-discrete;
+  }
+  .contents li:is(:hover, :focus-within) .backdrop {
+    background-image: var(--img);
+    opacity: .4;
+    transition: opacity .8s;
+  }
+}
+
+/* Opening quotes hang in the margin (Safari only); no lone word ends a paragraph. */
+.text { hanging-punctuation: first last; }
+.text p { margin: 0; text-wrap: pretty; }
+.text h2, .text h3 { margin: 2.2em 0 1em; text-align: center; font: 400 1.25rem var(--fell); }
+.text blockquote { margin: 1.4em 1.5em; font-style: italic; }
+.text img { max-width: 100%; height: auto; }
+.text ul, .text ol { margin: 1em 0; padding-inline-start: 1.5em; text-align: start; }
+.text hr { margin: 1.6em 0; border: 0; text-align: center; }
+.text hr::after { content: "⁂"; font-size: 1.3em; color: var(--faded); }
+
+/* Prose: book paragraphs, indented, with a drop cap. */
+/* Only words of six letters or more are hyphenated. */
+.prose { text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 6 3 3; }
+.prose p + p { text-indent: 1.5em; }
+@media (max-width: 30rem) { .prose { text-align: start; } }
+.prose:not(:lang(fa)) > p:first-of-type::first-letter {
+  float: left;
+  padding: .07em .09em 0 0;
+  font: 3.4em/.8 var(--fell);
+  color: var(--rubric);
+}
+.prose:not(:lang(fa)) > p:first-of-type::first-line { font-variant: small-caps; letter-spacing: .03em; }
+
+/* Verse: one element per line, the poem centred by its longest line.
+   A line too long for the screen turns over with an indent, as printed poems do. */
+.verse { width: fit-content; max-width: 100%; margin-inline: auto; }
+.verse p { margin-bottom: 1.3em; }
+.verse .line { display: block; padding-inline-start: 1.5em; text-indent: -1.5em; }
+/* Every fifth line numbered in the margin, when a poem asks for it. */
+.verse .line[data-n] { position: relative; }
+.verse .line[data-n]::after {
+  content: attr(data-n);
+  position: absolute;
+  top: 0;
+  inset-inline-start: 100%;
+  margin-inline-start: 1.5em;
+  text-indent: 0;
+  font-size: .7rem;
+  line-height: 2.3;
+  color: var(--faded);
+}
+@media (max-width: 30rem) { .verse .line[data-n]::after { margin-inline-start: .4em; } }
+
+.footnotes { margin-top: 3em; font-size: .85rem; color: var(--faded); text-align: start; }
+.footnotes hr { width: 6rem; margin: 0 0 1em; border-top: 1px solid var(--rule); }
+.footnotes hr::after { content: none; }
+
+/* On wide screens each footnote also sits in the left margin beside its line
+   (the photograph keeps the right), and the list at the end steps aside. */
+.sidenote { display: none; }
+@media (min-width: 80em) {
+  .has-sidenotes .footnotes { display: none; }
+  .sidenote {
+    display: block;
+    float: left;
+    clear: left;
+    width: 10rem;
+    margin: .3em 0 1em -12rem;
+    text-indent: 0;
+    text-align: start;
+    hyphens: manual;
+    font-size: .8rem;
+    font-style: normal;
+    line-height: 1.45;
+    color: var(--faded);
+  }
+}
+
+/* Farsi: italics, letter-spacing and hyphens are Latin habits that break Persian script. */
+.piece:lang(fa) :is(figcaption, blockquote, em, time:lang(fa)) { font-style: normal; }
+.piece:lang(fa) em { font-weight: 700; }
+.piece:lang(fa) :is(.form, .epigraph .by) { letter-spacing: normal; }
+.piece:lang(fa) .text { hyphens: manual; -webkit-hyphens: manual; line-height: 1.9; }
+
+.end { margin: 2.75rem 0; text-align: center; font-size: 1.3rem; color: var(--faded); }
+.turn {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-style: italic;
+}
+.turn a { color: var(--faded); text-decoration: none; }
+.turn a:hover { color: var(--rubric); }
+.turn a[rel="next"] { margin-left: auto; text-align: right; }
+
+footer {
+  padding-block: 3rem 2rem;
+  text-align: center;
+  font-size: .85rem;
+  letter-spacing: .08em;
+  color: var(--faded);
+}
+footer p { margin: 0; }
+
+@media print {
+  body { background: none; }
+  body::before, .masthead nav, .turn { display: none; }
+  .verse p { break-inside: avoid; }
+  .text :is(h2, h3) { break-after: avoid; }
+}

@@ -1,0 +1,12 @@
+{{- /* Copies each one-paragraph footnote beside its marker, for the margin on wide screens.
+       "complete" says every footnote got a copy, so the list at the end can step aside. */ -}}
+{{- $html := string . -}}
+{{- $notes := findRESubmatch `<li id="fn:(\d+)">\s*<p>(.*?)&#160;<a href="#fnref\d*:\d+" class="footnote-backref"` $html -}}
+{{- range $notes -}}
+  {{- $id := index . 1 -}}
+  {{- $ref := printf `(<sup id="fnref\d*:%s"><a href="#fn:%s" class="footnote-ref" role="doc-noteref">\d+</a></sup>)` $id $id -}}
+  {{- $note := replace (index . 2) "$" "$$" -}}
+  {{- $html = replaceRE $ref (printf `$1<span class="sidenote"><sup>%s</sup> %s</span>` $id $note) $html -}}
+{{- end -}}
+{{- $total := len (findRE `<li id="fn:\d+">` $html) -}}
+{{- return dict "html" $html "complete" (and (gt $total 0) (eq $total (len $notes))) -}}

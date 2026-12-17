@@ -1,0 +1,17 @@
+{{- /* One element per verse line, so a long line can turn over with an indent and a poem can be numbered. */ -}}
+{{- $body := .html -}}
+{{- $notes := "" -}}
+{{- with findRE `(?s)<div class="footnotes".*` $body 1 }}{{ $notes = index . 0 }}{{ end -}}
+{{- $body = strings.TrimSuffix $notes $body -}}
+{{- $n := 0 -}}
+{{- range findRE `(?s)<p>.*?</p>` $body -}}
+  {{- $lines := slice -}}
+  {{- range split (strings.TrimSuffix "</p>" (strings.TrimPrefix "<p>" .)) "\n" -}}
+    {{- $n = add $n 1 -}}
+    {{- $attr := "" -}}
+    {{- if and $.numbered (eq (mod $n 5) 0) }}{{ $attr = printf ` data-n="%d"` $n }}{{ end -}}
+    {{- $lines = $lines | append (printf `<span class="line"%s>%s</span>` $attr .) -}}
+  {{- end -}}
+  {{- $body = replace $body . (printf "<p>%s</p>" (delimit $lines "")) 1 -}}
+{{- end -}}
+{{- return print $body $notes -}}

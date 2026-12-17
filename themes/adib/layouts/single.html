@@ -1,0 +1,54 @@
+{{ define "main" }}
+{{ $fa := eq .Params.lang "fa" }}
+<article class="piece"{{ with .Params.lang }} lang="{{ . }}"{{ end }}{{ if $fa }} dir="rtl"{{ end }}>
+  <header>
+    {{ with .Section }}
+      {{ $form := inflect.Singularize . }}
+      {{ if $fa }}{{ $form = index (dict "poems" "شعر" "stories" "داستان" "essays" "جستار") . | default $form }}{{ end }}
+      <p class="form"><a href="{{ $.CurrentSection.RelPermalink }}">{{ $form }}</a></p>
+    {{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ if .Section }}
+      {{ $iso := .Date.Format "2006-01-02" }}
+      {{ with and $fa .Params.date_fa }}<time datetime="{{ $iso }}">{{ . }}</time>
+      {{ else }}<time datetime="{{ $iso }}"{{ if $fa }} lang="en" dir="ltr"{{ end }}>{{ .Date | time.Format "2 January 2006" }}</time>{{ end }}
+    {{ end }}
+  </header>
+
+  {{ with .Params.epigraph }}
+    <blockquote class="epigraph">
+      <p>{{ $.RenderString . }}</p>
+      {{ with $.Params.epigraph_by }}<p class="by">{{ $.RenderString . }}</p>{{ end }}
+    </blockquote>
+  {{ end }}
+
+  {{ $photo := partial "photo.html" . }}
+  {{ with $photo.src }}
+    {{/* The plate covers 100vw × 24rem (at most 21px a rem) on narrow screens and 55vw × 100vh on wide ones. */}}
+    {{ $sizes := "" }}
+    {{ with $photo.srcset }}
+      {{ $ratio := div (float $photo.width) $photo.height }}
+      {{ $sizes = printf "(min-width: 64em) max(55vw, %.0fvh), max(100vw, %.0fpx)" (mul 100 $ratio) (mul 504 $ratio) }}
+    {{ end }}
+    <figure class="plate">
+      <img src="{{ . }}"{{ with $photo.srcset }} srcset="{{ . }}" sizes="{{ $sizes }}"{{ end }} alt="{{ $.Params.alt | default ($.Params.caption | default "" | plainify) }}"{{ with $photo.width }} width="{{ . }}" height="{{ $photo.height }}"{{ end }} fetchpriority="high">
+      {{ with $.Params.caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+    </figure>
+  {{ end }}
+
+  {{ $html := .Content }}
+  {{ if eq .Section "poems" }}{{ $html = partial "verse-lines.html" (dict "html" $html "numbered" .Params.linenumbers) }}{{ end }}
+  {{ $text := partial "sidenotes.html" $html }}
+  <div class="text {{ if eq .Section "poems" }}verse{{ else }}prose{{ end }}{{ if $text.complete }} has-sidenotes{{ end }}">{{ $text.html | safeHTML }}</div>
+
+  {{ if .Section }}<p class="end" aria-hidden="true">❦</p>{{ end }}
+</article>
+
+{{ if and .Section (or .NextInSection .PrevInSection) }}
+{{ $siteLang := site.Language.Locale | default "en" }}
+<nav class="turn"{{ if ne (.Params.lang | default $siteLang) $siteLang }} lang="{{ $siteLang }}"{{ end }}>
+  {{ with .NextInSection }}<a href="{{ .RelPermalink }}" rel="prev">☜ <bdi{{ with .Params.lang }} lang="{{ . }}"{{ end }}>{{ .Title }}</bdi></a>{{ end }}
+  {{ with .PrevInSection }}<a href="{{ .RelPermalink }}" rel="next"><bdi{{ with .Params.lang }} lang="{{ . }}"{{ end }}>{{ .Title }}</bdi> ☞</a>{{ end }}
+</nav>
+{{ end }}
+{{ end }}

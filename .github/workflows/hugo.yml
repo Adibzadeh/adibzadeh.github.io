@@ -1,0 +1,78 @@
+name: Publish to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  # Public by design: IndexNow checks it at https://<site>/<key>.txt, which the build writes.
+  INDEXNOW_KEY: 0c51ffb8e0676bf186837a2aa0eafc66
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      indexnow: ${{ steps.indexnow.outputs.payload }}
+    env:
+      HUGO_VERSION: 0.171.0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install Hugo
+        run: |
+          wget -qO "${{ runner.temp }}/hugo.deb" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i "${{ runner.temp }}/hugo.deb"
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Build
+        run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: Prepare IndexNow
+        id: indexnow
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}/
+          BEFORE: ${{ github.event.before }}
+        run: |
+          echo "$INDEXNOW_KEY" > "public/$INDEXNOW_KEY.txt"
+          since=""
+          if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            since=$(git show -s --format=%aI "$BEFORE")
+          fi
+          echo "payload=$(python3 -I .github/scripts/indexnow.py "$since")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  # Tells Bing, Yandex and other IndexNow engines about new and changed pages. Google does not use IndexNow.
+  indexnow:
+    needs: [build, deploy]
+    if: needs.build.outputs.indexnow != ''
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Submit changed pages
+        env:
+          PAYLOAD: ${{ needs.build.outputs.indexnow }}
+        run: |
+          curl -sS --fail-with-body -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data "$PAYLOAD"

@@ -1,0 +1,29 @@
+<!doctype html>
+{{- $siteLang := site.Language.Locale | default "en" }}
+{{- $lang := .Params.lang | default $siteLang }}
+<html lang="{{ $lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ partial "seo.html" . }}
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  <link rel="preload" href="{{ "fonts/eb-garamond-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ "fonts/im-fell-english-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  {{ with resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
+  {{ with site.Home.OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">{{ end }}
+</head>
+<body>
+  <header class="masthead"{{ if ne $lang $siteLang }} lang="{{ $siteLang }}"{{ end }}>
+    {{ if .IsHome }}<h1><a class="site-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a></h1>
+    {{- else }}<a class="site-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>{{ end }}
+    <nav>
+      {{ range site.Menus.main }}
+      <a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}
+    </nav>
+  </header>
+  <main>{{ block "main" . }}{{ end }}</main>
+  <footer{{ if ne $lang $siteLang }} lang="{{ $siteLang }}"{{ end }}>
+    <p>© {{ now.Year }} {{ site.Params.author | default site.Title }}{{ with site.GetPage "/colophon" }} · <a href="{{ .RelPermalink }}">colophon</a>{{ end }}</p>
+  </footer>
+</body>
+</html>

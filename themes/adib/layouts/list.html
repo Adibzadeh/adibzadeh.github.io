@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{ $pages := .Pages }}
+{{ if .IsHome }}
+  {{ $pages = where site.RegularPages "Section" "ne" "" }}
+{{ else }}
+  <h1 class="visually-hidden">{{ .Title }}</h1>
+{{ end }}
+<ol class="contents">
+  {{ range $pages }}
+  <li>
+    <a href="{{ .RelPermalink }}">
+      <bdi class="title"{{ with .Params.lang }} lang="{{ . }}"{{ end }}>{{ .Title }}</bdi>
+      <span class="meta">{{ if $.IsHome }}{{ inflect.Singularize .Section }} · {{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 January 2006" }}</time></span>
+    </a>
+    {{ with partial "photo-url.html" . }}<span class="backdrop" style="{{ printf "--img: url('%s')" . | safeCSS }}" aria-hidden="true"></span>{{ end }}
+  </li>
+  {{ end }}
+</ol>
+{{ end }}

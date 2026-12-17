@@ -1,0 +1,30 @@
+{{- /* The page's photograph: web-sized copies for the page (src, srcset), a 1200×630 JPEG for link previews (og),
+       and 16:9, 4:3 and 1:1 crops for search engines (schema). */ -}}
+{{- $out := dict -}}
+{{- with .Params.image -}}
+  {{- $out = dict "src" (relURL .) "og" (absURL .) -}}
+  {{- with $.Resources.Get . -}}
+    {{- $img := . -}}
+    {{- if and (eq $img.ResourceType "image") (ne $img.MediaType.Type "image/svg+xml") -}}
+      {{- $web := $img -}}
+      {{- if gt $img.Width 1600 }}{{ $web = $img.Resize "1600x webp q70" }}{{ else }}{{ $web = $img.Process "webp q70" }}{{ end -}}
+      {{- $srcset := slice -}}
+      {{- range slice 800 1200 -}}
+        {{- if lt . $web.Width -}}
+          {{- $small := $img.Resize (printf "%dx webp q70" .) -}}
+          {{- $srcset = $srcset | append (printf "%s %dw" $small.RelPermalink $small.Width) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" $web.RelPermalink $web.Width) -}}
+      {{- $og := $img.Fill "1200x630 jpg q80 Center" -}}
+      {{- $schema := slice -}}
+      {{- range slice "1200x675" "1200x900" "1200x1200" -}}
+        {{- $schema = $schema | append ($img.Fill (printf "%s jpg q80 Center" .)).Permalink -}}
+      {{- end -}}
+      {{- $out = dict "src" $web.RelPermalink "srcset" (delimit $srcset ", ") "width" $web.Width "height" $web.Height "og" $og.Permalink "og_width" $og.Width "og_height" $og.Height "schema" $schema -}}
+    {{- else -}}
+      {{- $out = dict "src" $img.RelPermalink "og" $img.Permalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

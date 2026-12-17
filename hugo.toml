@@ -1,0 +1,35 @@
+baseURL = 'https://adibzadeh.github.io/'
+locale = 'en'
+title = 'Hamidreza Adibzadeh'
+theme = 'adib'
+disableKinds = ['taxonomy', 'term']
+enableRobotsTXT = true
+enableGitInfo = true
+# Front matter dates without a time are midnight in this zone.
+timeZone = 'Asia/Tehran'
+
+# Publish only the files a page uses (the resized photos), not the originals.
+[cascade.build]
+  publishResources = false
+
+[params]
+  tagline = 'Poems, stories & essays'
+  description = 'Poems, short stories and essays by Hamidreza Adibzadeh.'
+  author = 'Hamidreza Adibzadeh'
+  sameAs = ['https://github.com/Adibzadeh']
+  # Paste the codes from Google Search Console and Bing Webmaster Tools here.
+  google_site_verification = ''
+  bing_site_verification = ''
+
+[[menus.main]]
+  name = 'Poems'
+  pageRef = '/poems'
+  weight = 2
+[[menus.main]]
+  name = 'Stories'
+  pageRef = '/stories'
+  weight = 1
+[[menus.main]]
+  name = 'Essays'
+  pageRef = '/essays'
+  weight = 3

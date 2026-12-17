@@ -1,0 +1,98 @@
+{{- /* Title, description, canonical URL, link previews (Open Graph) and structured data (JSON-LD) for search engines. */ -}}
+{{- $home := site.Home.Permalink -}}
+{{- $author := site.Params.author | default site.Title -}}
+{{- $lang := .Params.lang | default site.Language.Locale | default "en" -}}
+{{- $is404 := eq .Kind "404" -}}
+{{- $isPost := and .IsPage (ne .Section "") -}}
+
+{{- $title := .Title -}}
+{{- $fullTitle := printf "%s · %s" .Title site.Title -}}
+{{- if .IsHome -}}
+  {{- $title = site.Title -}}
+  {{- with site.Params.tagline }}{{ $title = printf "%s · %s" site.Title . }}{{ end -}}
+  {{- $fullTitle = $title -}}
+{{- end -}}
+
+{{- $desc := .Description -}}
+{{- if and (not $desc) .IsPage -}}
+  {{- $desc = .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 -}}
+{{- end -}}
+{{- $desc = $desc | default site.Params.description -}}
+
+{{- $photo := partial "photo.html" . -}}
+{{- $published := .Date.Format "2006-01-02T15:04:05Z07:00" -}}
+{{- $modified := $published -}}
+{{- if not .Lastmod.IsZero }}{{ $modified = .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}{{ end -}}
+
+<title>{{ $fullTitle }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="{{ $author }}">
+{{- if $is404 }}
+<meta name="robots" content="noindex">
+{{- else }}
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
+{{- with site.Params.google_site_verification }}
+<meta name="google-site-verification" content="{{ . }}">
+{{- end }}
+{{- with site.Params.bing_site_verification }}
+<meta name="msvalidate.01" content="{{ . }}">
+{{- end }}
+
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="{{ if $isPost }}article{{ else }}website{{ end }}">
+<meta property="og:locale" content="{{ index (dict "fa" "fa_IR") $lang | default "en_US" }}">
+{{- with $photo.og }}
+<meta property="og:image" content="{{ . }}">
+{{- with $photo.og_width }}
+<meta property="og:image:width" content="{{ . }}">
+<meta property="og:image:height" content="{{ $photo.og_height }}">
+{{- end }}
+{{- with $.Params.alt | default $.Title }}
+<meta property="og:image:alt" content="{{ . }}">
+{{- end }}
+{{- end }}
+<meta name="twitter:card" content="{{ if $photo.og }}summary_large_image{{ else }}summary{{ end }}">
+{{- if $isPost }}
+<meta property="article:published_time" content="{{ $published }}">
+<meta property="article:modified_time" content="{{ $modified }}">
+<meta property="article:author" content="{{ $home }}">
+<meta property="article:section" content="{{ .CurrentSection.Title }}">
+{{- end }}
+
+{{- if not $is404 -}}
+{{- $personRef := dict "@id" (print $home "#person") -}}
+{{- $websiteRef := dict "@id" (print $home "#website") -}}
+{{- $person := dict "@type" "Person" "@id" (print $home "#person") "name" $author "url" $home -}}
+{{- with site.Params.sameAs }}{{ $person = merge $person (dict "sameAs" .) }}{{ end -}}
+{{- $website := dict "@type" "WebSite" "@id" (print $home "#website") "url" $home "name" site.Title "description" site.Params.description "inLanguage" (site.Language.Locale | default "en") "publisher" $personRef -}}
+{{- $graph := slice $website $person -}}
+{{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" site.Title "item" $home) -}}
+
+{{- if .IsSection -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) -}}
+  {{- $graph = $graph | append (dict "@type" "CollectionPage" "@id" .Permalink "url" .Permalink "name" $fullTitle "description" $desc "inLanguage" $lang "isPartOf" $websiteRef "author" $personRef) -}}
+{{- else if .IsPage -}}
+  {{- with .CurrentSection }}{{ if not .IsHome }}{{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) }}{{ end }}{{ end -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" .Title "item" .Permalink) -}}
+  {{- $item := dict "@id" (print .Permalink "#main") "url" .Permalink "mainEntityOfPage" .Permalink "headline" .Title "name" .Title "description" $desc "inLanguage" $lang "isPartOf" $websiteRef "author" $personRef -}}
+  {{- if .Section -}}
+    {{- $item = merge $item (dict "@type" "BlogPosting" "datePublished" $published "dateModified" $modified "publisher" $personRef "wordCount" .WordCount) -}}
+    {{- with index (dict "poems" "Poetry" "stories" "Short story" "essays" "Essay") .Section }}{{ $item = merge $item (dict "genre" .) }}{{ end -}}
+  {{- else -}}
+    {{- $item = merge $item (dict "@type" "WebPage") -}}
+  {{- end -}}
+  {{- with $photo.schema }}{{ $item = merge $item (dict "image" .) }}
+  {{- else }}{{ with $photo.og }}{{ $item = merge $item (dict "image" (slice .)) }}{{ end }}{{ end -}}
+  {{- $graph = $graph | append $item -}}
+{{- end -}}
+
+{{- if gt (len $crumbs) 1 -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $crumbs) -}}
+{{- end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
+{{- end -}}

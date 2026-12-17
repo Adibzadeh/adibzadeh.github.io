@@ -1,0 +1,3 @@
+{{- /* The URL of a page's photograph: a file in its folder, a path, or a full URL. */ -}}
+{{- $src := (partial "photo.html" .).src | default "" -}}
+{{- return $src -}}
