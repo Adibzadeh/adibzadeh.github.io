@@ -82,7 +82,7 @@
   {{- $item := dict "@id" (print .Permalink "#main") "url" .Permalink "mainEntityOfPage" .Permalink "headline" .Title "name" .Title "description" $desc "inLanguage" $lang "isPartOf" $websiteRef "author" $personRef -}}
   {{- if .Section -}}
     {{- $item = merge $item (dict "@type" "BlogPosting" "datePublished" $published "dateModified" $modified "publisher" $personRef "wordCount" .WordCount) -}}
-    {{- with index (dict "poems" "Poetry" "stories" "Short story" "essays" "Essay") .Section }}{{ $item = merge $item (dict "genre" .) }}{{ end -}}
+    {{- with index (dict "poems" "Poetry" "stories" "Short story" "fragments" "Prose poetry") .Section }}{{ $item = merge $item (dict "genre" .) }}{{ end -}}
   {{- else -}}
     {{- $item = merge $item (dict "@type" "WebPage") -}}
   {{- end -}}

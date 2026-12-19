@@ -4,7 +4,7 @@
   <header>
     {{ with .Section }}
       {{ $form := inflect.Singularize . }}
-      {{ if $fa }}{{ $form = index (dict "poems" "شعر" "stories" "داستان" "essays" "جستار") . | default $form }}{{ end }}
+      {{ if $fa }}{{ $form = index (dict "poems" "شعر" "stories" "داستان" "fragments" "قطعه") . | default $form }}{{ end }}
       <p class="form"><a href="{{ $.CurrentSection.RelPermalink }}">{{ $form }}</a></p>
     {{ end }}
     <h1>{{ .Title }}</h1>

@@ -13,8 +13,8 @@ timeZone = 'Asia/Tehran'
   publishResources = false
 
 [params]
-  tagline = 'Poems, stories & essays'
-  description = 'Poems, short stories and essays by Hamidreza Adibzadeh.'
+  tagline = 'Poems, stories & fragments'
+  description = 'Poems, short stories and fragments by Hamidreza Adibzadeh.'
   author = 'Hamidreza Adibzadeh'
   sameAs = ['https://github.com/Adibzadeh']
   # Paste the codes from Google Search Console and Bing Webmaster Tools here.
@@ -30,6 +30,6 @@ timeZone = 'Asia/Tehran'
   pageRef = '/stories'
   weight = 1
 [[menus.main]]
-  name = 'Essays'
-  pageRef = '/essays'
+  name = 'Fragments'
+  pageRef = '/fragments'
   weight = 3

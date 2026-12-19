@@ -1,1 +1,1 @@
-Poems, short stories and essays by Hamidreza Adibzadeh, published at <https://adibzadeh.github.io/>.
+Poems, short stories and fragments by Hamidreza Adibzadeh, published at <https://adibzadeh.github.io/>.

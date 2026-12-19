@@ -1,5 +1,5 @@
 name = "Adib"
 license = "MIT"
-description = "A quiet, paper-and-ink theme for poems, short stories and essays."
+description = "A quiet, paper-and-ink theme for poems, short stories and fragments."
 tags = ["blog", "minimal", "literature", "poetry", "typography"]
 min_version = "0.158.0"
