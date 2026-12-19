@@ -28,5 +28,6 @@
       {{- with site.Home.OutputFormats.Get "rss" }} · <a href="{{ .RelPermalink }}">RSS</a>{{ end }}
       {{- with site.GetPage "/colophon" }} · <a href="{{ .RelPermalink }}">colophon</a>{{ end }}</p>
   </footer>
+  {{ with site.Params.cloudflare_analytics_token }}<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ . }}"}'></script>{{ end }}
 </body>
 </html>
