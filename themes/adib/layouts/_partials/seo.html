@@ -83,6 +83,7 @@
   {{- if .Section -}}
     {{- $item = merge $item (dict "@type" "BlogPosting" "datePublished" $published "dateModified" $modified "publisher" $personRef "wordCount" .WordCount) -}}
     {{- with index (dict "poems" "Poetry" "stories" "Short story" "fragments" "Prose poetry") .Section }}{{ $item = merge $item (dict "genre" .) }}{{ end -}}
+    {{- with site.Params.licenseURL }}{{ $item = merge $item (dict "license" .) }}{{ end -}}
   {{- else -}}
     {{- $item = merge $item (dict "@type" "WebPage") -}}
   {{- end -}}

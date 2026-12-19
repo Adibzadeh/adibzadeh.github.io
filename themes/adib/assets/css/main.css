@@ -394,7 +394,7 @@ a:hover { color: var(--rubric); text-decoration-color: currentColor; }
 footer {
   padding-block: 3rem 2rem;
   text-align: center;
-  font-size: .85rem;
+  font-size: .72rem;
   letter-spacing: .08em;
   color: var(--faded);
 }

@@ -23,7 +23,10 @@
   </header>
   <main>{{ block "main" . }}{{ end }}</main>
   <footer{{ if ne $lang $siteLang }} lang="{{ $siteLang }}"{{ end }}>
-    <p>© {{ now.Year }} {{ site.Params.author | default site.Title }}{{ with site.GetPage "/colophon" }} · <a href="{{ .RelPermalink }}">colophon</a>{{ end }}</p>
+    <p>© {{ with site.Params.since }}{{ if lt . now.Year }}{{ . }}–{{ end }}{{ end }}{{ now.Year }} {{ site.Params.author | default site.Title }}
+      {{- with site.Copyright }} · {{ with site.Params.licenseURL }}<a rel="license" href="{{ . }}">{{ site.Copyright }}</a>{{ else }}{{ . }}{{ end }}{{ end }}
+      {{- with site.Home.OutputFormats.Get "rss" }} · <a href="{{ .RelPermalink }}">RSS</a>{{ end }}
+      {{- with site.GetPage "/colophon" }} · <a href="{{ .RelPermalink }}">colophon</a>{{ end }}</p>
   </footer>
 </body>
 </html>
