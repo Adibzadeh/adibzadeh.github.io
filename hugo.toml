@@ -15,7 +15,6 @@ copyright = 'CC BY-NC-ND 4.0'
   publishResources = false
 
 [params]
-  tagline = 'Poems, stories & fragments'
   description = 'Poems, short stories and fragments by Hamidreza Adibzadeh.'
   author = 'Hamidreza Adibzadeh'
   # First year of the footer's copyright range.
