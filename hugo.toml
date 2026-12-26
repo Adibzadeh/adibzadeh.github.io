@@ -15,7 +15,7 @@ copyright = 'CC BY-NC-ND 4.0'
   publishResources = false
 
 [params]
-  description = 'Poems, short stories and fragments by Hamidreza Adibzadeh.'
+  description = 'Short stories and prose poems by Hamidreza Adibzadeh.'
   author = 'Hamidreza Adibzadeh'
   # First year of the footer's copyright range.
   since = 2026
@@ -28,14 +28,10 @@ copyright = 'CC BY-NC-ND 4.0'
   cloudflare_analytics_token = '096ac2bcf2e94771909bd0246e06c1d3'
 
 [[menus.main]]
-  name = 'Poems'
-  pageRef = '/poems'
-  weight = 2
-[[menus.main]]
   name = 'Stories'
   pageRef = '/stories'
   weight = 1
 [[menus.main]]
-  name = 'Fragments'
-  pageRef = '/fragments'
-  weight = 3
+  name = 'Prose poems'
+  pageRef = '/prose-poems'
+  weight = 2

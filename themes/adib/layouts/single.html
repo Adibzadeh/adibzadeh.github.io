@@ -3,8 +3,8 @@
 <article class="piece"{{ with .Params.lang }} lang="{{ . }}"{{ end }}{{ if $fa }} dir="rtl"{{ end }}>
   <header>
     {{ with .Section }}
-      {{ $form := inflect.Singularize . }}
-      {{ if $fa }}{{ $form = index (dict "poems" "شعر" "stories" "داستان" "fragments" "قطعه") . | default $form }}{{ end }}
+      {{ $form := replace (inflect.Singularize .) "-" " " }}
+      {{ if $fa }}{{ $form = index (dict "story" "داستان" "prose poem" "شعر منثور") $form | default $form }}{{ end }}
       <p class="form"><a href="{{ $.CurrentSection.RelPermalink }}">{{ $form }}</a></p>
     {{ end }}
     <h1>{{ .Title }}</h1>
